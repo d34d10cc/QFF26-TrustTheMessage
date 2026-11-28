@@ -59,6 +59,20 @@ them with `--attacker-inbox` / `--student-inbox`, or with the
 `ATTACKER_INBOX_URL` / `STUDENT_INBOX_URL` environment variables. The student
 pins the professor's public key from `keys_data.py` (demo keys only).
 
+## Crypto benchmark
+
+The `experiments/` folder samples the same ML-DSA-44 helpers the app uses
+(`make_keys`, `sign_text`, `verify_text` and `attacker_add_link` from `main.py`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe experiments\crypto_benchmark.py --samples 50
+```
+
+That writes `experiments/results/crypto_stats.json` and `crypto_stats.csv`.
+Open `experiments/crypto_analysis.ipynb` for the charts and summary tables (it is
+already executed with the 50-trial run); re-run it after a new benchmark.
+
 ## Vercel
 
 The project deploys as one ASGI function (`vercel_app.py`), configured through
